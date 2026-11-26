@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucky Number Draw</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 32px 16px;
+            background-color: #f5f7fa;
+            color: #4412cc;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 28px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(32, 43, 69, 0.12);
+        }
+
+        h1 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+            border: 1px solid #c228ad;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 11px;
+            border: 0;
+            border-radius: 6px;
+            background-color: #3ec931;
+            color: white;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #aa7525;
+        }
+
+        #timer,
+        #message {
+            text-align: center;
+        }
+
+        #timer {
+            margin-bottom: 0;
+            color: #e41414;
+        }
+
+        #message {
+            min-height: 1.25em;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Lucky Number Game</h1>
+        <p>Enter your name and guess a number from 1 to 5.</p>
+        <p id="timer" aria-live="polite">Time: 0 seconds</p>
+    
+        <form onsubmit="checkForm(event)">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+    
+            <label for="guess">Your guess (1-5)</label>
+            <input id="guess" name="guess" type="number" min="1" max="5" step="1">
+    
+            <button type="submit">Check my guess</button>
+        </form>
+    
+        <p id="message" aria-live="polite"></p>
+    </main>
+
+    <script>
+        var seconds = 0;
+        setInterval(function () {
+            seconds++;
+            document.getElementById("timer").textContent = "Time: " + seconds + (seconds === 1 ? " second" : " seconds");
+        }, 1000);
+
+        function checkForm(event) {
+            event.preventDefault();
+
+            var name = document.getElementById("name").value.trim();
+            var guessValue = document.getElementById("guess").value.trim();
+            var message = document.getElementById("message");
+            var ok = true;
+            var errors = [];
+
+            message.textContent = "";
+            message.style.color = "red";
+
+            if (name === "") {
+                errors.push("Please enter your name.");
+                ok = false;
+            }
+
+            if (guessValue === "") {
+                errors.push("Please enter a guess.");
+                ok = false;
+            } else {
+                var guess = Number(guessValue);
+                if (!Number.isInteger(guess)) {
+                    errors.push("Your guess must be a whole number.");
+                    ok = false;
+                } else if (guess < 1 || guess > 5) {
+                    errors.push("Your guess must be between 1 and 5.");
+                    ok = false;
+                }
+            }
+
+            if (!ok) {
+                message.textContent = errors.join(" ");
+                return;
+            }
+
+            var guess = parseInt(guessValue, 10);
+            var lucky = Math.floor(Math.random() * 5) + 1;
+            if (guess === lucky) {
+                message.textContent = "You win, " + name + "! The lucky number was " + lucky + ".";
+                message.style.color = "green";
+            } else {
+                message.textContent = "Try again, " + name + "! The lucky number was " + lucky + ".";
+                message.style.color = "navy";
+            }
+        }
+    </script> 
+</body>
+</html>
