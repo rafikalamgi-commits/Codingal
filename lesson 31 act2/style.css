@@ -1,0 +1,31 @@
+body{
+    scroll-behavior: smooth;
+    background-color: #141414;
+    font-family: 'Baloo Tamma 2', cursive;
+}
+
+.m-heading{
+    font-family: 'Roboto Slab', serif;
+}
+
+.text-white{
+    color: white;
+}
+
+.main-container{
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQbo8xch4oDhoV3QjWvRNij57sA_fLmljTgcCUalTd_Uor0VgsRMbwqJOo&s=10);
+    background-size: cover;
+    background-position: center;
+}
+
+.main-row{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
