@@ -28,4 +28,10 @@ body {
     font-weight: 700;
     font-size: .8rem;
     border-radius: 3px;
+        transition: all .3s ease green;
+}
+
+.btn-warning:hover {
+    background: #f0ad4e;
+    color: #0ece9e;
 }
