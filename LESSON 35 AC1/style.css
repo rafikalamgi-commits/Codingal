@@ -1,0 +1,112 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: grid;
+    min-height: 100vh;
+    margin: 0;
+    place-items: center;
+    background: #000;
+    font-family: "Open Sans", sans-serif;
+}
+
+#container {
+    display: flex;
+    width: 1000px;
+    height: 550px;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #18212b;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url("../Lesson 4 Activity1/Planet.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+#calculator {
+    width: 320px;
+    height: 520px;
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f1f1f1;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+#result {
+    height: 120px;
+    padding: 14px 18px;
+    text-align: right;
+}
+
+#history {
+    min-height: 34px;
+    color: #888;
+    font-size: 15px;
+}
+
+#history p,
+#output p {
+    margin: 0;
+}
+
+#output {
+    color: #222;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+#keyboard {
+    display: grid;
+    height: 400px;
+    padding: 8px 10px;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    place-items: center;
+}
+
+.operator,
+.number,
+.empty {
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 50%;
+    font-family: inherit;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.number,
+.empty {
+    background: #f1f1f1;
+    color: #222;
+}
+
+.operator {
+    background: #d7d7d7;
+    color: #333;
+}
+
+.number,
+.operator {
+    cursor: pointer;
+}
+
+.operator:nth-child(4n) {
+    background: #c51212;
+    color: #4ce60f;
+    font-size: 24px;
+}
+
+.number:active,
+.operator:active {
+    font-size: 16px;
+}
+
+.number:focus,
+.operator:focus {
+    outline: none;
+}
